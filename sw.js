@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sweet-factory-v51';
+const CACHE_NAME = 'sweet-factory-v52';
 const urlsToCache = [
   './manifest.json',
   './icon-192.png',

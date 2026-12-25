@@ -84,7 +84,74 @@
       --header-bg: rgba(255, 255, 255, 0.9);
       --text-main: #0F172A;
       --text-sub: #475569;
-      --text-muted: #94A3B8;
+      --text-muted: #64748B;
+    }
+
+    body.light-mode #settingsModal .confectionery-card,
+    body.light-mode #factoryModal .confectionery-card,
+    body.light-mode #masterAdminModal > div,
+    body.light-mode #masterAdminAuthModal > div,
+    body.light-mode #contractTerminationModal > div {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+    }
+    body.light-mode #settingsModal .text-white,
+    body.light-mode #masterAdminModal .text-white,
+    body.light-mode #masterAdminAuthModal .text-white,
+    body.light-mode #contractTerminationModal .text-white {
+      color: #0F172A !important;
+    }
+    body.light-mode #settingsModal .text-stone-300,
+    body.light-mode #settingsModal .text-stone-400,
+    body.light-mode #masterAdminModal .text-stone-300,
+    body.light-mode #masterAdminModal .text-stone-400,
+    body.light-mode #masterAdminAuthModal .text-stone-400,
+    body.light-mode #contractTerminationModal .text-stone-300,
+    body.light-mode #contractTerminationModal .text-stone-400 {
+      color: #475569 !important;
+    }
+    body.light-mode #settingsModal .text-emerald-300,
+    body.light-mode #masterAdminModal .text-emerald-300 {
+      color: #047857 !important;
+    }
+    body.light-mode #settingsModal .text-rose-300,
+    body.light-mode #masterAdminModal .text-rose-300,
+    body.light-mode #contractTerminationModal .text-rose-300 {
+      color: #BE123C !important;
+    }
+    body.light-mode #settingsModal .bg-white\/5,
+    body.light-mode #masterAdminModal .bg-white\/5,
+    body.light-mode #masterAdminAuthModal .bg-white\/5 {
+      background-color: rgba(15, 23, 42, 0.04) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    body.light-mode #settingsModal .bg-black\/40,
+    body.light-mode #masterAdminModal .bg-black\/40 {
+      background-color: rgba(15, 23, 42, 0.05) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    body.light-mode #settingsModal .border-white\/10,
+    body.light-mode #settingsModal .border-white\/15,
+    body.light-mode #masterAdminModal .border-white\/10,
+    body.light-mode #masterAdminModal .border-white\/15,
+    body.light-mode #masterAdminAuthModal .border-white\/15,
+    body.light-mode #contractTerminationModal .border-white\/15 {
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    body.light-mode #settingsModal .glass-input,
+    body.light-mode #masterAdminModal .glass-input {
+      background: rgba(15, 23, 42, 0.04) !important;
+      color: #0F172A !important;
+    }
+    body.light-mode #settingsModal .bg-gradient-to-r.from-rose-500.to-indigo-600 {
+      color: #FFFFFF !important;
+    }
+    body.light-mode #settingsModal .macaron-btn,
+    body.light-mode #masterAdminModal .macaron-btn,
+    body.light-mode #masterAdminAuthModal .macaron-btn,
+    body.light-mode #contractTerminationModal .bg-rose-600 {
+      color: #FFFFFF !important;
     }
 
     body {
@@ -331,7 +398,7 @@
     <div id="newVersionBanner" class="hidden px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white flex items-center justify-between text-xs font-bold shadow-lg z-30">
       <div class="flex items-center space-x-2">
         <i class="fa-solid fa-arrows-rotate text-amber-300 animate-spin"></i>
-        <span>Yangi versiya tayyor (<span id="newVersionText">v51</span>)!</span>
+        <span>Yangi versiya tayyor (<span id="newVersionText">v52</span>)!</span>
       </div>
       <button onclick="refreshAppClean()" class="px-2.5 py-1 rounded-lg bg-white text-emerald-950 font-black text-[11px] shadow hover:bg-emerald-50 active:scale-95 transition">
         Hozir yangilash
@@ -849,7 +916,7 @@
             <div>
               <div class="text-xs font-bold text-[var(--text-main)] flex items-center space-x-1.5">
                 <span>Dastur Versiyasi:</span>
-                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black text-[10px]">v51 (Eng yangi)</span>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black text-[10px]">v52 (Eng yangi)</span>
               </div>
               <div class="text-[10px] text-[var(--text-muted)]">Qarzlar, Do'konlar va Yangi qulayliklar</div>
             </div>
@@ -1108,11 +1175,11 @@
             <i class="fa-solid fa-gear"></i>
           </div>
           <div>
-            <h3 class="text-xs font-black text-[var(--text-main)]">Tizim Sozlamalari</h3>
-            <p class="text-[9px] text-[var(--text-muted)]">Ilova, til va boshqaruv parametrlari</p>
+            <h3 class="text-xs font-black text-[var(--text-main)]" data-i18n="settings_title">Tizim Sozlamalari</h3>
+            <p class="text-[9px] text-[var(--text-muted)]" data-i18n="settings_subtitle">Ilova, til va boshqaruv parametrlari</p>
           </div>
         </div>
-        <button onclick="closeSettingsModal()" class="w-7 h-7 rounded-lg bg-white/5 text-[var(--text-muted)] hover:text-white flex items-center justify-center text-sm transition">&times;</button>
+        <button onclick="closeSettingsModal()" class="w-7 h-7 rounded-lg bg-white/5 text-[var(--text-muted)] hover:text-rose-400 flex items-center justify-center text-sm transition">&times;</button>
       </div>
 
       <div class="flex-1 overflow-y-auto space-y-3 pr-1 text-xs pb-10" style="-webkit-overflow-scrolling: touch;">
@@ -1120,10 +1187,10 @@
         <div class="erp-card p-3 space-y-2">
           <div class="text-xs font-bold text-[var(--text-main)] flex items-center space-x-1.5">
             <i class="fa-solid fa-globe text-rose-400"></i>
-            <span>Dastur Tili (Language)</span>
+            <span data-i18n="settings_lang">Dastur Tili (Language)</span>
           </div>
           <div class="grid grid-cols-3 gap-2 text-xs">
-            <button onclick="changeLanguage('uz')" id="langBtn-uz" class="py-2 px-3 rounded-xl border border-rose-500 bg-rose-500/20 text-white font-bold transition">
+            <button onclick="changeLanguage('uz')" id="langBtn-uz" class="py-2 px-3 rounded-xl border border-rose-500 bg-rose-500/20 text-[var(--text-main)] font-bold transition">
               O'zbekcha
             </button>
             <button onclick="changeLanguage('uz_kr')" id="langBtn-uz_kr" class="py-2 px-3 rounded-xl border border-white/10 bg-white/5 text-[var(--text-muted)] font-medium hover:bg-white/10 transition">
@@ -1142,11 +1209,11 @@
               <i class="fa-solid fa-circle-half-stroke"></i>
             </div>
             <div>
-              <div class="text-xs font-bold text-[var(--text-main)]">Mavzu Rejimi</div>
-              <div class="text-[10px] text-[var(--text-muted)]">Tungi / Kunduzgi ko'rinish</div>
+              <div class="text-xs font-bold text-[var(--text-main)]" data-i18n="settings_theme">Mavzu Rejimi</div>
+              <div class="text-[10px] text-[var(--text-muted)]" data-i18n="settings_theme_sub">Tungi / Kunduzgi ko'rinish</div>
             </div>
           </div>
-          <button onclick="toggleDarkMode()" class="px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-[var(--text-main)] hover:bg-white/10 transition">
+          <button onclick="toggleDarkMode()" data-i18n="settings_theme_btn" class="px-3 py-1.5 rounded-xl border border-white/15 bg-white/5 text-xs font-bold text-[var(--text-main)] hover:bg-white/10 transition">
             Almashtirish
           </button>
         </div>
@@ -1158,13 +1225,13 @@
               <i class="fa-solid fa-mobile-screen-button"></i>
             </div>
             <div>
-              <div class="text-xs font-bold text-[var(--text-main)]">Bosh Ekranga O'rnatish</div>
-              <div class="text-[10px] text-[var(--text-muted)]">Brauzersiz to'liq ilova</div>
+              <div class="text-xs font-bold text-[var(--text-main)]" data-i18n="settings_install">Bosh Ekranga O'rnatish</div>
+              <div class="text-[10px] text-[var(--text-muted)]" data-i18n="settings_install_sub">Brauzersiz to'liq ilova</div>
             </div>
           </div>
           <button onclick="triggerPwaInstallPrompt()" class="w-full py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black hover:bg-emerald-400 transition flex items-center justify-center space-x-1.5 shadow-md">
             <i class="fa-solid fa-download text-xs"></i>
-            <span>Telefonga O'rnatish</span>
+            <span data-i18n="settings_install_btn">Telefonga O'rnatish</span>
           </button>
         </div>
 
@@ -1172,14 +1239,14 @@
         <div class="erp-card p-3 space-y-2">
           <div class="text-xs font-bold text-[var(--text-main)] flex items-center space-x-1.5">
             <i class="fa-solid fa-cloud-arrow-down text-emerald-400"></i>
-            <span>Dasturni yangilash</span>
+            <span data-i18n="settings_update">Dasturni yangilash</span>
           </div>
           <div class="space-y-1.5">
             <button onclick="refreshAppClean()" class="w-full py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition flex items-center justify-center space-x-1.5 active:scale-95 shadow-sm">
               <i class="fa-solid fa-arrows-rotate text-xs"></i>
-              <span>Dasturni yangilash (v51)</span>
+              <span data-i18n="settings_update_btn">Dasturni yangilash (v52)</span>
             </button>
-            <p class="text-[9px] text-center text-emerald-400/80 font-medium"><i class="fa-solid fa-shield-check mr-1"></i>Ma'lumotlar, rasm va do'konlar 100% saqlanadi</p>
+            <p class="text-[9px] text-center text-emerald-400/80 font-medium" data-i18n="settings_update_note"><i class="fa-solid fa-shield-check mr-1"></i>Ma'lumotlar, rasm va do'konlar 100% saqlanadi</p>
           </div>
         </div>
 
@@ -1191,8 +1258,8 @@
                 <i class="fa-solid fa-crown"></i>
               </div>
               <div>
-                <h4 class="text-xs font-black text-white">Ulangan Qurilmalar Nazorati</h4>
-                <p class="text-[9px] text-stone-400">Telefon modellari va faol qurilmalar</p>
+                <h4 class="text-xs font-black text-white" data-i18n="settings_devices">Ulangan Qurilmalar Nazorati</h4>
+                <p class="text-[9px] text-stone-400" data-i18n="settings_devices_sub">Telefon modellari va faol qurilmalar</p>
               </div>
             </div>
             <span class="text-[9px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-black border border-rose-500/30">FARRUX</span>
@@ -1200,35 +1267,37 @@
 
           <button onclick="closeSettingsModal(); openMasterAdminConsole();" class="w-full py-2 rounded-xl bg-gradient-to-r from-rose-500 to-indigo-600 text-white font-black text-xs hover:opacity-90 transition flex items-center justify-center space-x-2 shadow-md">
             <i class="fa-solid fa-mobile-screen-button text-xs text-amber-300"></i>
-            <span>Ulangan Qurilmalar & Telefon Modellari</span>
+            <span data-i18n="settings_devices_btn">Ulangan Qurilmalar & Telefon Modellari</span>
           </button>
 
-          <!-- Tezkor Kalit Generatori -->
-          <div class="pt-1.5 border-t border-white/10 space-y-1.5 text-xs">
-            <label class="block text-[var(--text-muted)] text-[10px]">Tezkor kalit yaratish (DEV-XXXXX):</label>
-            <div class="flex space-x-2">
-              <input type="text" id="adminGenDeviceIdInput" placeholder="DEV-XXXXX" class="flex-1 p-1.5 glass-input font-mono font-bold text-xs uppercase">
-              <button onclick="adminGenerateClientKey()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs hover:bg-emerald-500/30 transition shrink-0 flex items-center space-x-1">
-                <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
-                <span>Kalit</span>
-              </button>
-            </div>
-            <div id="adminGenResultBox" class="hidden p-2 rounded-xl bg-emerald-950/40 border border-emerald-500/30 space-y-1">
-              <div class="flex items-center justify-between">
-                <span id="adminGenResultKey" class="font-mono text-xs font-black text-white tracking-wider">KEY-XXXXXX</span>
-                <button onclick="copyGeneratedKey()" class="px-2 py-0.5 rounded-lg bg-emerald-500 text-slate-900 font-bold text-[9px]">
-                  Nusxa
+          <!-- Tezkor Kalit Generatori (Ixcham yig'ilgan holatda) -->
+          <details class="pt-1.5 border-t border-white/10 text-xs">
+            <summary class="cursor-pointer text-[var(--text-muted)] text-[10px] font-bold select-none">Qo'shimcha: Tezkor kalit yaratish (DEV-XXXXX)</summary>
+            <div class="space-y-1.5 pt-2">
+              <div class="flex space-x-2">
+                <input type="text" id="adminGenDeviceIdInput" placeholder="DEV-XXXXX" class="flex-1 p-1.5 glass-input font-mono font-bold text-xs uppercase">
+                <button onclick="adminGenerateClientKey()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs hover:bg-emerald-500/30 transition shrink-0 flex items-center space-x-1">
+                  <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+                  <span>Kalit</span>
                 </button>
               </div>
+              <div id="adminGenResultBox" class="hidden p-2 rounded-xl bg-emerald-950/40 border border-emerald-500/30 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span id="adminGenResultKey" class="font-mono text-xs font-black text-white tracking-wider">KEY-XXXXXX</span>
+                  <button onclick="copyGeneratedKey()" class="px-2 py-0.5 rounded-lg bg-emerald-500 text-slate-900 font-bold text-[9px]">
+                    Nusxa
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </div>
 
-        <!-- PASTKI SHARTNOMANI TUGATISH -->
+        <!-- PASTKI CHIQISH / KESHNI TOZALASH -->
         <div class="pt-2 pb-8">
           <button onclick="closeSettingsModal(); openContractTerminationModal();" class="w-full py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold hover:bg-rose-500/25 transition flex items-center justify-center space-x-2">
-            <i class="fa-solid fa-ban text-xs text-rose-400"></i>
-            <span>Shartnomani Tugatish</span>
+            <i class="fa-solid fa-arrow-right-from-bracket text-xs text-rose-400"></i>
+            <span data-i18n="settings_logout_device">Qurilmani chiqarish va keshni tozalash</span>
           </button>
         </div>
       </div>
@@ -1684,7 +1753,7 @@
           </div>
           <input type="text" id="newDebtDueDays" placeholder="Masalan: Sotilgandan so'ng" value="Sotilgandan so'ng (Realizatsiya)" autocomplete="off" class="w-full p-2.5 border rounded-xl bg-transparent font-medium text-xs">
           <div class="flex items-center space-x-1.5 pt-1.5 flex-wrap gap-1">
-            <button type="button" onclick="setDebtDuePreset('Sotilgandan so\'ng (Realizatsiya)')" class="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300 active:scale-95">
+            <button type="button" data-preset="Sotilgandan so'ng (Realizatsiya)" onclick="setDebtDuePreset(this.dataset.preset)" class="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300 active:scale-95">
               <i class="fa-solid fa-store mr-1"></i>Sotilgach (Realizatsiya)
             </button>
             <button type="button" onclick="setDebtDuePreset('Keyingi zakazda')" class="px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300 active:scale-95">
@@ -2175,7 +2244,7 @@
       if (savedUserStr) {
         try { currentUser = JSON.parse(savedUserStr); } catch(e) {}
       }
-      if (!currentUser) {
+      if (!currentUser && localStorage.getItem('sweet_app_manual_logout') !== 'true') {
         currentUser = {
           id: '5c60f15c-903f-445a-8f99-0a189953031b',
           email: 'farruxorziqulov81@gmail.com',
@@ -2536,7 +2605,7 @@
         updateAdminStats();
         clearTimeout(window._devSyncTimer);
         window._devSyncTimer = setTimeout(() => {
-          syncAdminRegistryToGitHub();
+          syncAdminRegistryToGitHub(true);
         }, 1500);
       }
     }
@@ -2555,25 +2624,43 @@
       const isMasterDev = (currentDevId === 'DEV-FARRUX');
 
       try {
-        const remoteUrl = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/license_registry.json?t=` + Date.now();
-        const res = await fetch(remoteUrl, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && Array.isArray(data.clients)) {
-            adminClientsRegistry = data.clients;
-            saveStorage('admin_clients', adminClientsRegistry);
+        let data = null;
+        try {
+          const apiRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/license_registry.json?t=` + Date.now(), {
+            headers: {
+              'Authorization': 'token ' + GH_TOKEN,
+              'Accept': 'application/vnd.github.v3+json'
+            }
+          });
+          if (apiRes.ok) {
+            const fData = await apiRes.json();
+            if (fData && fData.content) {
+              data = JSON.parse(decodeURIComponent(escape(atob(fData.content))));
+            }
+          }
+        } catch (apiErr) {}
 
-            // Boshqa ikkilamchi qurilma Farrux tomonidan chiqarib yuborilgan bo'lsa:
-            if (!isMasterDev && localStorage.getItem('sweet_app_device_registered') === 'true') {
-              const stillExists = data.clients.some(c => c.deviceId === currentDevId);
-              if (!stillExists) {
-                localStorage.removeItem('sweet_app_current_user');
-                localStorage.removeItem('sweet_app_device_registered');
-                currentUser = null;
-                updateCloudBadge(false);
-                showToast("Ushbu qurilma bosh admin tomonidan chiqarildi", "info");
-                return false;
-              }
+        if (!data) {
+          const remoteUrl = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/main/license_registry.json?t=` + Date.now();
+          const res = await fetch(remoteUrl, { cache: 'no-store' });
+          if (res.ok) data = await res.json();
+        }
+
+        if (data && Array.isArray(data.clients)) {
+          adminClientsRegistry = data.clients;
+          saveStorage('admin_clients', adminClientsRegistry);
+
+          // Boshqa ikkilamchi qurilma Farrux tomonidan chiqarib yuborilgan bo'lsa:
+          if (!isMasterDev && localStorage.getItem('sweet_app_device_registered') === 'true') {
+            const stillExists = data.clients.some(c => c.deviceId === currentDevId);
+            if (!stillExists) {
+              localStorage.removeItem('sweet_app_current_user');
+              localStorage.removeItem('sweet_app_device_registered');
+              localStorage.setItem('sweet_app_manual_logout', 'true');
+              currentUser = null;
+              updateCloudBadge(false);
+              showToast("Ushbu qurilma bosh admin tomonidan chiqarildi", "info");
+              return false;
             }
           }
         }
@@ -2586,7 +2673,7 @@
       registerOrUpdateCurrentDevice();
     }
 
-    async function syncAdminRegistryToGitHub() {
+    async function syncAdminRegistryToGitHub(silent = false) {
       try {
         const regRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/license_registry.json`, {
           headers: {
@@ -2594,7 +2681,12 @@
             'Accept': 'application/vnd.github.v3+json'
           }
         });
-        if (!regRes.ok) return;
+        if (!regRes.ok) {
+          if (!silent && regRes.status === 401) {
+            showToast("GitHub kaliti eskirgan (401) — lokal saqlandi", "warning");
+          }
+          return false;
+        }
         const fileData = await regRes.json();
 
         const registry = {
@@ -2605,7 +2697,7 @@
         };
         const updatedBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(registry, null, 2))));
 
-        await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/license_registry.json`, {
+        const putRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/license_registry.json`, {
           method: 'PUT',
           headers: {
             'Authorization': 'token ' + GH_TOKEN,
@@ -2619,9 +2711,14 @@
             branch: 'main'
           })
         });
-        showToast("Bulut bilan to'liq sinxronlandi!", "success");
+        if (putRes.ok) {
+          if (!silent) showToast("Bulut bilan to'liq sinxronlandi!", "success");
+          return true;
+        }
+        return false;
       } catch (e) {
         console.warn("GitHub sync error:", e);
+        return false;
       }
     }
 
@@ -2646,9 +2743,14 @@
     function verifyMasterAdminPin() {
       const input = document.getElementById('adminPinInput');
       const entered = (input ? input.value : '').trim();
-      const currentPin = localStorage.getItem('sweet_admin_pin') || MASTER_ADMIN_PIN;
+      const savedPin = localStorage.getItem('sweet_admin_pin');
+      const expectedPin = savedPin || MASTER_ADMIN_PIN;
 
-      if (entered === currentPin || entered === MASTER_ADMIN_PIN || entered === MASTER_ADMIN_KEY || entered.toUpperCase() === 'FARRUX2010.' || entered.toUpperCase() === 'FARRUX2010') {
+      const isMatch = savedPin
+        ? (entered === savedPin || entered === MASTER_ADMIN_KEY)
+        : (entered === expectedPin || entered === MASTER_ADMIN_KEY || entered.toUpperCase() === 'FARRUX2010.' || entered.toUpperCase() === 'FARRUX2010');
+
+      if (isMatch) {
         isMasterAdminAuthenticated = true;
         localStorage.setItem('farrux_is_master_admin', 'true');
         localStorage.setItem('app_is_licensed', 'true');
@@ -2662,6 +2764,7 @@
 
         closeMasterAdminAuthModal();
         showToast("Bosh Admin sifatida xush kelibsiz, Farrux!", "success");
+        showMasterAdminModal();
       } else {
         alert("Noto'g'ri maxfiy PIN kod!");
       }
@@ -2909,10 +3012,14 @@
         name: name,
         phone: phone || "Ko'rsatilmagan",
         deviceId: devId,
+        deviceModel: "Qo'lda qo'shilgan qurilma",
+        deviceType: 'Telefon',
+        deviceIcon: 'fa-mobile-screen-button',
         key: key,
         status: 'active',
         plan: plan,
-        createdAt: new Date().toISOString().split('T')[0]
+        createdAt: new Date().toISOString().split('T')[0],
+        lastSeen: getFriendlyTimestamp()
       };
 
       adminClientsRegistry.unshift(newClient);
@@ -2930,17 +3037,6 @@
       syncAdminRegistryToGitHub();
       showToast("Yangi mijoz qo'shildi va kalit tayyorlandi!", "success");
       copyClientKeyAndShare(key, name, devId);
-    }
-
-    function adminKickoutDevice(clientId) {
-      const c = adminClientsRegistry.find(item => item.id === clientId);
-      if (!c) return;
-      adminClientsRegistry = adminClientsRegistry.filter(item => item.id !== clientId);
-      saveStorage('admin_clients', adminClientsRegistry);
-      renderAdminClientsList();
-      updateAdminStats();
-      syncAdminRegistryToGitHub();
-      showToast(`${c.name || 'Qurilma'} ro'yxatdan muvaffaqiyatli chiqarib yuborildi!`, "info");
     }
 
     function adminReactivateDevice(clientId) {
@@ -2965,31 +3061,23 @@
       copyClientKeyAndShare(c.key, c.name, c.deviceId);
     }
 
-    function adminDeleteClient(clientId) {
-      const c = adminClientsRegistry.find(item => item.id === clientId);
-      const name = c ? c.name : "ushbu qurilma";
-      if (confirm(`${name}ni ro'yxatdan o'chirmoqchimisiz?`)) {
-        adminClientsRegistry = adminClientsRegistry.filter(item => item.id !== clientId);
-        saveStorage('admin_clients', adminClientsRegistry);
-        renderAdminClientsList();
-        updateAdminStats();
-        syncAdminRegistryToGitHub();
-        showToast("Qurilma ro'yxatdan o'chirildi", "info");
-      }
-    }
-
     function toggleChangePinForm() {
       const box = document.getElementById('adminChangePinBox');
       if (box) box.classList.toggle('hidden');
     }
 
     function adminChangeMasterPin() {
-      const currentPin = localStorage.getItem('sweet_admin_pin') || MASTER_ADMIN_PIN;
+      const savedPin = localStorage.getItem('sweet_admin_pin');
+      const currentPin = savedPin || MASTER_ADMIN_PIN;
       const oldPin = document.getElementById('adminOldPinInput')?.value.trim();
       const newPin = document.getElementById('adminNewPinInput')?.value.trim();
       const confirmPin = document.getElementById('adminConfirmPinInput')?.value.trim();
 
-      if (oldPin !== currentPin && oldPin !== MASTER_ADMIN_PIN && oldPin !== MASTER_ADMIN_KEY && oldPin.toUpperCase() !== 'FARRUX2010.' && oldPin.toUpperCase() !== 'FARRUX2010') {
+      const oldMatches = savedPin
+        ? (oldPin === savedPin || oldPin === MASTER_ADMIN_KEY)
+        : (oldPin === currentPin || oldPin === MASTER_ADMIN_KEY || oldPin.toUpperCase() === 'FARRUX2010.' || oldPin.toUpperCase() === 'FARRUX2010');
+
+      if (!oldMatches) {
         alert("Amaldagi eski PIN kod noto'g'ri!");
         return;
       }
@@ -3003,7 +3091,7 @@
       }
 
       localStorage.setItem('sweet_admin_pin', newPin);
-      showToast("Muallif PIN kodi muvaffaqiyatli almashtirildi!", "success");
+      showToast("PIN kod yangilandi (ushbu qurilmada saqlandi)!", "success");
       document.getElementById('adminChangePinBox')?.classList.add('hidden');
       document.getElementById('adminOldPinInput').value = '';
       document.getElementById('adminNewPinInput').value = '';
@@ -3034,36 +3122,39 @@
     }
 
     async function confirmContractTermination() {
+      const currentDevId = getOrCreateDeviceId();
+      if (currentDevId !== 'DEV-FARRUX') {
+        adminClientsRegistry = adminClientsRegistry.filter(item => item.deviceId !== currentDevId);
+        saveStorage('admin_clients', adminClientsRegistry);
+        await syncAdminRegistryToGitHub(true);
+      }
+
       try {
         if (supabaseClient) {
           await supabaseClient.auth.signOut();
         }
       } catch (e) {}
 
-      // Clear all cached local data
-      const keysToRemove = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && (k.startsWith('sweet_app_') || k.startsWith('app_') || k.startsWith('sb-'))) {
-          keysToRemove.push(k);
-        }
-      }
-      keysToRemove.forEach(k => localStorage.removeItem(k));
+      // Faqat kesh, sessiya va qurilma ro'yxatini tozalash — biznes ma'lumotlari xavfsiz qoladi!
+      localStorage.removeItem('sweet_app_current_user');
+      localStorage.removeItem('sweet_app_device_registered');
+      localStorage.setItem('sweet_app_manual_logout', 'true');
+      currentUser = null;
 
-      // Generate a fresh device ID to break old connection
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let rand = '';
-      for (let i = 0; i < 5; i++) {
-        rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      if ('caches' in window) {
+        try {
+          const cacheKeys = await caches.keys();
+          await Promise.all(cacheKeys.map(k => caches.delete(k)));
+        } catch(e) {}
       }
-      localStorage.setItem('app_device_id', 'DEV-' + rand);
 
       closeContractTerminationModal();
-      showToast("Shartnoma bekor qilindi va qurilma tozalandi!", "info");
+      updateCloudBadge(false);
+      showToast("Qurilma chiqarildi va kesh tozalandi (ma'lumotlaringiz saqlandi)!", "info");
 
       setTimeout(() => {
         window.location.href = window.location.pathname + '?reset=' + Date.now();
-      }, 350);
+      }, 450);
     }
 
     function showToast(msg, type = 'info') {
@@ -3400,29 +3491,74 @@
       uz: {
         nav_dashboard: "Asosiy",
         nav_warehouse: "Ombor",
-        nav_production: "Ishlab chiqarish",
+        nav_production: "Shirinliklar",
         nav_shops: "Do'konlar",
         nav_finance: "Moliya",
         nav_settings: "Sozlamalar",
-        nav_profile: "Profil"
+        nav_profile: "Profil",
+        settings_title: "Tizim Sozlamalari",
+        settings_subtitle: "Ilova, til va boshqaruv parametrlari",
+        settings_lang: "Dastur Tili (Language)",
+        settings_theme: "Mavzu Rejimi",
+        settings_theme_sub: "Tungi / Kunduzgi ko'rinish",
+        settings_theme_btn: "Almashtirish",
+        settings_install: "Bosh Ekranga O'rnatish",
+        settings_install_sub: "Brauzersiz to'liq ilova",
+        settings_install_btn: "Telefonga O'rnatish",
+        settings_update: "Dasturni yangilash",
+        settings_update_btn: "Dasturni yangilash (v52)",
+        settings_devices: "Ulangan Qurilmalar Nazorati",
+        settings_devices_sub: "Telefon modellari va faol qurilmalar",
+        settings_devices_btn: "Ulangan Qurilmalar & Telefon Modellari",
+        settings_logout_device: "Qurilmani chiqarish va keshni tozalash"
       },
       uz_kr: {
         nav_dashboard: "Асосий",
         nav_warehouse: "Омбор",
-        nav_production: "Ишлаб чиқариш",
+        nav_production: "Ширинликлар",
         nav_shops: "Дўконлар",
         nav_finance: "Молия",
         nav_settings: "Созламалар",
-        nav_profile: "Профиль"
+        nav_profile: "Профиль",
+        settings_title: "Тизим Созламалари",
+        settings_subtitle: "Илова, тил ва бошқарув параметрлари",
+        settings_lang: "Дастур Тили",
+        settings_theme: "Мавзу Режими",
+        settings_theme_sub: "Тунги / Кундузги кўриниш",
+        settings_theme_btn: "Алмаштириш",
+        settings_install: "Бош Экранга Ўрнатиш",
+        settings_install_sub: "Браузерсиз тўлиқ илова",
+        settings_install_btn: "Телефонга Ўрнатиш",
+        settings_update: "Дастурни янгилаш",
+        settings_update_btn: "Дастурни янгилаш (v52)",
+        settings_devices: "Уланган Қурилмалар Назорати",
+        settings_devices_sub: "Телефон моделлари ва фаол қурилмалар",
+        settings_devices_btn: "Уланган Қурилмалар & Телефон Моделлари",
+        settings_logout_device: "Қурилмани чиқариш ва кешни тозалаш"
       },
       ru: {
         nav_dashboard: "Главная",
         nav_warehouse: "Склад",
-        nav_production: "Производство",
+        nav_production: "Сладости",
         nav_shops: "Магазины",
         nav_finance: "Финансы",
         nav_settings: "Настройки",
-        nav_profile: "Профиль"
+        nav_profile: "Профиль",
+        settings_title: "Настройки системы",
+        settings_subtitle: "Приложение, язык и управление",
+        settings_lang: "Язык приложения",
+        settings_theme: "Тема оформления",
+        settings_theme_sub: "Тёмный / Светлый режим",
+        settings_theme_btn: "Переключить",
+        settings_install: "Установить на экран",
+        settings_install_sub: "Приложение без браузера",
+        settings_install_btn: "Установить на телефон",
+        settings_update: "Обновление приложения",
+        settings_update_btn: "Обновить приложение (v52)",
+        settings_devices: "Контроль устройств",
+        settings_devices_sub: "Модели телефонов и активные устройства",
+        settings_devices_btn: "Подключенные устройства и модели",
+        settings_logout_device: "Выйти с устройства и очистить кэш"
       }
     };
 
@@ -3437,7 +3573,7 @@
       ['uz', 'uz_kr', 'ru'].forEach(l => {
         const btn = document.getElementById('langBtn-' + l);
         if (btn) {
-          if (l === lang) btn.className = "py-2 px-3 rounded-xl border border-rose-500 bg-rose-500/20 text-white font-bold transition";
+          if (l === lang) btn.className = "py-2 px-3 rounded-xl border border-rose-500 bg-rose-500/20 text-[var(--text-main)] font-bold transition";
           else btn.className = "py-2 px-3 rounded-xl border border-white/10 bg-white/5 text-[var(--text-muted)] font-medium hover:bg-white/10 transition";
         }
       });
@@ -3527,7 +3663,7 @@
       event.target.value = '';
     }
 
-    const APP_CURRENT_VERSION = 'v51';
+    const APP_CURRENT_VERSION = 'v52';
 
     async function refreshAppClean() {
       showToast("🚀 Yangi versiya yuklanmoqda... Ma'lumotlaringiz xavfsiz!", "info");
@@ -3785,8 +3921,6 @@
       if (inEl) inEl.innerText = fmtCur(totalIncome);
       const exEl = document.getElementById('statTotalExpense');
       if (exEl) exEl.innerText = fmtCur(totalExpense);
-      const npEl = document.getElementById('statNetProfit');
-      if (npEl) npEl.innerText = fmtCur(netProfit);
 
       const statDebtEl = document.getElementById('statTotalDebts');
       if (statDebtEl) statDebtEl.innerText = fmtCur(totalPendingDebt);
@@ -3923,21 +4057,6 @@
           bIcon.classList.remove('hidden');
         }
       }
-
-      // Settings logo
-      const sImg = document.getElementById('settingsLogoImg');
-      const sIcon = document.getElementById('settingsLogoIcon');
-      if (sImg && sIcon) {
-        if (logoUrl) {
-          sImg.src = logoUrl;
-          sImg.classList.remove('hidden');
-          sIcon.classList.add('hidden');
-        } else {
-          sImg.removeAttribute('src');
-          sImg.classList.add('hidden');
-          sIcon.classList.remove('hidden');
-        }
-      }
     }
 
     function openSettingsModal() {
@@ -3962,10 +4081,10 @@
       document.getElementById('factoryModal').classList.add('hidden');
     }
     function saveFactoryProfile() {
-      factoryProfile.name = document.getElementById('modalFactoryName').value.trim() || factoryProfile.name || "Mening Qandolat Fabrikam";
-      factoryProfile.address = document.getElementById('modalFactoryAddr').value.trim() || factoryProfile.address || "Manzil";
-      factoryProfile.phone = document.getElementById('modalFactoryPhone').value.trim() || factoryProfile.phone || "+998";
-      factoryProfile.director = document.getElementById('modalFactoryDirector').value.trim() || factoryProfile.director || "Rahbar";
+      factoryProfile.name = document.getElementById('modalFactoryName').value.trim() || "Mening Qandolat Fabrikam";
+      factoryProfile.address = document.getElementById('modalFactoryAddr').value.trim();
+      factoryProfile.phone = document.getElementById('modalFactoryPhone').value.trim();
+      factoryProfile.director = document.getElementById('modalFactoryDirector').value.trim();
       
       // Logotipni yangilash yoki olib tashlash (agar foydalanuvchi o'chirgan bo'lsa tempLogoData bo'sh bo'ladi)
       factoryProfile.logo = tempLogoData || "";
@@ -6584,6 +6703,7 @@
 
       function activateUserSession(userObj, successMsg) {
         currentUser = userObj;
+        localStorage.removeItem('sweet_app_manual_logout');
         localStorage.setItem('sweet_app_current_user', JSON.stringify(currentUser));
 
         try {
@@ -6713,6 +6833,7 @@
       currentUser = null;
       localStorage.removeItem('sweet_app_current_user');
       localStorage.removeItem('sweet_app_device_registered');
+      localStorage.setItem('sweet_app_manual_logout', 'true');
       updateCloudBadge(false);
       closeAuthDialog();
       showToast("Akkauntdan chiqildi", "info");
@@ -6781,7 +6902,11 @@
             else if (item.key === 'shops') shops = item.value;
             else if (item.key === 'returns') returns = item.value;
             else if (item.key === 'invoices') invoices = item.value;
+            else if (item.key === 'dailyReceipts') dailyReceiptsHistory = item.value;
+            else if (item.key === 'productionBatches') productionBatches = item.value;
             else if (item.key === 'botSettings') botSettings = item.value;
+            else if (item.key === 'lang' && typeof item.value === 'string') { currentLang = item.value; }
+            else if (item.key === 'isDark' && typeof item.value === 'boolean') { isDark = item.value; applyTheme(); }
             localStorage.setItem('sweet_app_' + item.key, JSON.stringify(item.key === 'profile' ? factoryProfile : item.value));
           });
           updateDashboardStats();
@@ -6793,6 +6918,7 @@
           renderShops();
           drawCharts();
           updateSettingsUI();
+          if (typeof updateReceiptHistoryBadge === 'function') updateReceiptHistoryBadge();
           if (showNotify) showToast("Ma'lumotlar bulutdan yangilandi!", "success");
         } else {
           await syncAllToCloud();
@@ -6809,12 +6935,16 @@
         { key: 'ingredients', val: ingredients },
         { key: 'products', val: sweetProducts },
         { key: 'logs', val: productionLogs },
+        { key: 'productionBatches', val: typeof productionBatches !== 'undefined' ? productionBatches : [] },
         { key: 'transactions', val: transactions },
         { key: 'debts', val: debts },
         { key: 'shops', val: shops },
         { key: 'returns', val: returns },
         { key: 'invoices', val: invoices },
-        { key: 'botSettings', val: botSettings }
+        { key: 'dailyReceipts', val: typeof dailyReceiptsHistory !== 'undefined' ? dailyReceiptsHistory : [] },
+        { key: 'botSettings', val: botSettings },
+        { key: 'lang', val: currentLang },
+        { key: 'isDark', val: isDark }
       ];
       try {
         for (const item of allKeys) {
@@ -6838,8 +6968,9 @@
       // 1. Restore local saved user immediately
       let savedUserStr = localStorage.getItem('sweet_app_current_user');
       
-      // Auto-restore for Farrux always:
-      if (!savedUserStr) {
+      // Auto-restore for Farrux unless user manually logged out:
+      const isManualLogout = localStorage.getItem('sweet_app_manual_logout') === 'true';
+      if (!savedUserStr && !isManualLogout) {
         const farruxUser = {
           id: '5c60f15c-903f-445a-8f99-0a189953031b',
           email: 'farruxorziqulov81@gmail.com',
@@ -6898,6 +7029,11 @@
               if (adminCard) adminCard.classList.remove('hidden');
             }
           } else {
+            if (localStorage.getItem('sweet_app_manual_logout') === 'true') {
+              currentUser = null;
+              updateCloudBadge(false);
+              return;
+            }
             // Farrux master admin is permanent
             const farruxUser = {
               id: '5c60f15c-903f-445a-8f99-0a189953031b',
@@ -6979,8 +7115,9 @@
       updateSettingsUI();
       drawCharts();
       checkLicenseStatusOnBoot();
-      checkRemoteLicenseRevocation();
-      autoRegisterDeviceToCloud();
+      Promise.resolve(checkRemoteLicenseRevocation()).finally(() => {
+        autoRegisterDeviceToCloud();
+      });
       setInterval(checkRemoteLicenseRevocation, 180000);
 
       if (localStorage.getItem('farrux_is_master_admin') === 'true') {
@@ -6996,7 +7133,7 @@
             window.location.reload();
           }
         });
-        navigator.serviceWorker.register('./sw.js?v=51').then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=52').then(reg => {
           reg.update();
           reg.onupdatefound = () => {
             const installingWorker = reg.installing;
@@ -7328,10 +7465,10 @@
           <span>Nimalar sodir bo'ladi:</span>
         </div>
         <ul class="list-disc pl-4 space-y-0.5 text-[10px] text-stone-300">
-          <li>Ushbu qurilmadagi litsenziya kaliti o'chiriladi.</li>
-          <li>Qurilma ro'yxati to'liq bekor qilinadi.</li>
-          <li>Mahalliy xotiradagi barcha keshlar tozalanadi.</li>
-          <li>Qaytadan kirish uchun muallifdan yangi kalit olish kerak bo'ladi.</li>
+          <li>Ushbu qurilma bulut akkauntidan chiqariladi.</li>
+          <li>Vaqtinchalik kesh fayllari tozalanadi.</li>
+          <li>Mahsulotlar, qarzlar, ombor va do'kon ma'lumotlaringiz <b>xavfsiz saqlanadi</b>.</li>
+          <li>Xohlagan paytingiz qayta kirishingiz mumkin.</li>
         </ul>
       </div>
 
